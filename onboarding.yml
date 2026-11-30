@@ -1,0 +1,34 @@
+# Onboarding del trío de HR-rf: lo propio del proyecto que reciben PM, WK y RV en su ficha.
+# Lo escribe `./pj onboard` (entrevista); se puede editar a mano y correr `./pj`.
+# hecho vacío = onboarding sin hacer. Esquema: schema/onboarding.schema.json de pj-template.
+version: 1
+hecho: "2026-11-30"
+mision: "Home repo del ecosistema rf: el verbo rf (dot, fork, sync, desk, tools, sys) como centro de control de la estación, y meta-repo del trío PM/WK/RV-HR-rf; el PM de acá es la única puerta de entrada a los repos del proyecto."
+no_tocar:
+  - "Nunca hacer commit directo a `master` en producción: usar rama auxiliar / worktree → PR → rebase → merge → limpiar rama."
+  - "Sin trailers `Co-authored-by` ni atribución automática a agentes en commits."
+  - "Nunca abrir PRs hacia upstreams ni hacia `StatIndet` (no acepta PRs generados con IA)."
+  - "Zona temporal efímera: `/zt/` (prohibido mantener trabajo permanente ahí)."
+reglas_proyecto:
+  - "Rama por defecto de repositorios propios: `master` (nunca `main`)."
+  - "Rama de trabajo en forks propios: `personal`."
+  - "Toda automatización debe ser 100% reproducible e idempotente."
+  - "La única puerta a `/` es `pacman` vía `[omarchy-personal]`."
+  - "El `PJ_TEMPLATE_TOKEN` del home repo se copia solo con la sección 4 del runbook canónico (`pj-template/docs/runbook-secrets-empaquetado-arch.md`): el valor nunca se exporta ni se pega."
+  - "Los secretos de empaquetado Arch (`SSH_DEPLOY_KEY`, `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE`) son solo de un repo `*-arch` y se sincronizan con `sync-arch-package-secrets.sh`."
+  - "Bare clones y worktrees activos: `/z/bare/<repo>.git` y `/z/repos/<repo>/` (`ravn-git-bare-clone`)."
+  - "Experimentos rápidos: `/z-drive/tries/` (`~/Work/tries`, `try-clone`)."
+primeros_pasos:
+  - "leer `README.md`, `AGENTS.md`, `GLOSSARY.md` y los ADRs de `docs/adr/` de este meta-repo, y el README del verbo `rf`"
+  - "revisar los issues abiertos de cada repo (`gh issue list`) y proponerte por cuál empezar"
+wk:
+  como_probar:
+    - "en el meta-repo: `./pj check` da «todo bien»"
+    - "en `rf`: el subcomando que toques corre en verde en esta estación (`rf doctor` incluido), con la salida pegada en el PR"
+    - "en `rf-arch`: `makepkg` en un contenedor limpio y el workflow `package.yml` en verde tras el dispatch `source-updated`, con la salida en el PR"
+    - "cada criterio de aceptación con su prueba corrida de verdad en esta máquina y la salida o captura en el PR"
+rv:
+  exige:
+    - "en `rf` y `rf-arch`: `shellcheck` limpio y `set -euo pipefail` en cada script que se toque"
+    - "ningún commit con `Co-authored-by` ni firma o trailer de agente"
+    - "que lo de «cómo prueba el WK» esté corrido de verdad en el PR; si no, BLOQUEO"
