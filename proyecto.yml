@@ -3,7 +3,7 @@
 proyecto: "HR-rf"               # nombre del trío: PM-<proyecto>, WK-<proyecto>, RV-<proyecto>
 area: "home repo del verbo rf — punto único de entrada del trío a los repos de la estación"
 rama_base: "master"             # rama de los PR finales
-template_ref: "c04a3ce2408961f15cfd2982a59fe19c8e8e6fbc"   # SHA de robert-flo/pj-template; lo sube el PR de sync
+template_ref: "131db1a8764164d98f5a1199921388944c3e4966"   # SHA de robert-flo/pj-template; lo sube el PR de sync
 # Repos miembros. Se leen de la topología centralizada (repos/<repo>/<rama>). Se llenan en el onboarding del PM.
 repos:
   - repo: "robert-flo/rf"
