@@ -3,23 +3,19 @@
 proyecto: "HR-rf"               # nombre del trío: PM-<proyecto>, WK-<proyecto>, RV-<proyecto>
 area: "home repo del verbo rf — punto único de entrada del trío a los repos de la estación"
 rama_base: "master"             # rama de los PR finales
-template_ref: "153a075b4ffa0fc2f4ecd8df7149c53838db5aff"   # SHA de robert-flo/pj-template; lo sube el PR de sync
-# Repos miembros. dir = carpeta local, ignorada en .gitignore. Se llenan en el onboarding del PM.
+template_ref: "c04a3ce2408961f15cfd2982a59fe19c8e8e6fbc"   # SHA de robert-flo/pj-template; lo sube el PR de sync
+# Repos miembros. Se leen de la topología centralizada (repos/<repo>/<rama>). Se llenan en el onboarding del PM.
 repos:
-  - dir: "rf"
-    repo: "robert-flo/rf"
+  - repo: "robert-flo/rf"
     rama: "master"
     nota: "el verbo rf: dot/fork/sync/desk/tools/sys, más rf doctor, rf where y rf commands"
-  - dir: "rf-arch"
-    repo: "robert-flo/rf-arch"
+  - repo: "robert-flo/rf-arch"
     rama: "master"
     nota: "paquete Arch del verbo rf hacia [omarchy-personal]"
-  - dir: "rf-vault"
-    repo: "robert-flo/rf-vault"
+  - repo: "robert-flo/rf-vault"
     rama: "master"
     nota: "bóveda de memoria del proyecto"
-#  - dir: "rf-ejemplo"
-#    repo: "robert-flo/ejemplo"
+#  - repo: "robert-flo/ejemplo"
 #    rama: "master"
 #    nota: "qué es este repo en una frase"
 # Specs en curso: ref = dueño/repo#N, orden entero, exactamente uno con primero: true.
